@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwastikHomecare – Expert Appliance Repair at Your Doorstep</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1A6FD4;
+    --blue-dark: #1255A8;
+    --blue-light: #3B8EE8;
+    --sky: #E8F4FF;
+    --yellow: #FFD600;
+    --yellow-dark: #F5C800;
+    --green: #22C55E;
+    --red: #EF4444;
+    --whatsapp: #25D366;
+    --dark: #0D1B2A;
+    --mid: #2D3E50;
+    --gray: #64748B;
+    --light-gray: #F1F5F9;
+    --white: #FFFFFF;
+    --border: #E2E8F0;
+    --shadow: 0 4px 24px rgba(26,111,212,0.10);
+    --shadow-lg: 0 12px 48px rgba(26,111,212,0.18);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--dark); background: var(--white); overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Outfit', sans-serif; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    box-shadow: 0 2px 16px rgba(26,111,212,0.08);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-icon {
+    width: 42px; height: 42px; background: var(--blue);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif; font-weight: 800; color: white; font-size: 15px;
+  }
+  .nav-logo-text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 20px; }
+  .nav-logo-text span { color: var(--blue); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { font-weight: 500; font-size: 15px; color: var(--mid); transition: color .2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue); color: white; padding: 10px 22px;
+    border-radius: 50px; font-weight: 600; font-size: 15px;
+    display: flex; align-items: center; gap: 8px;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 4px 14px rgba(26,111,212,0.3);
+  }
+  .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: .3s; }
+  .mobile-menu {
+    display: none; position: fixed; top: 70px; left: 0; right: 0;
+    background: white; border-bottom: 1px solid var(--border);
+    padding: 20px 5%; flex-direction: column; gap: 16px; z-index: 999;
+    box-shadow: var(--shadow);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-weight: 500; font-size: 16px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; padding-top: 70px;
+    background: linear-gradient(135deg, #1255A8 0%, #1A6FD4 45%, #2D8FF5 100%);
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 480px;
+    align-items: center; gap: 40px;
+    padding-left: 6%; padding-right: 5%;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    color: white; padding: 6px 16px; border-radius: 50px; font-size: 13px; font-weight: 600;
+    margin-bottom: 24px; backdrop-filter: blur(8px);
+  }
+  .hero-badge::before { content: ''; width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.7;transform:scale(1.3)} }
+  .hero-title { font-size: clamp(36px, 5vw, 62px); font-weight: 800; color: white; line-height: 1.1; margin-bottom: 20px; }
+  .hero-title span { color: var(--yellow); }
+  .hero-sub { font-size: 17px; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 32px; max-width: 520px; }
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+  .btn-call {
+    background: white; color: var(--blue); padding: 14px 26px;
+    border-radius: 50px; font-weight: 700; font-size: 16px;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-call:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,0,0,0.2); }
+  .btn-wa {
+    background: var(--whatsapp); color: white; padding: 14px 26px;
+    border-radius: 50px; font-weight: 700; font-size: 16px;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,211,102,0.45); }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .stat { color: white; }
+  .stat-num { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 800; line-height: 1; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 2px; }
+
+  /* Booking card */
+  .hero-form {
+    background: white; border-radius: 24px; padding: 32px;
+    box-shadow: 0 24px 72px rgba(0,0,0,0.2);
+    position: relative; z-index: 2;
+  }
+  .form-title { font-size: 22px; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; font-family: 'Outfit', sans-serif; }
+  .form-sub { font-size: 13px; color: var(--gray); margin-bottom: 20px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--gray); text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .form-group select, .form-group input {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif;
+    font-size: 14px; color: var(--dark); background: var(--light-gray);
+    transition: border-color .2s, box-shadow .2s; outline: none;
+    appearance: none; -webkit-appearance: none;
+  }
+  .form-group select:focus, .form-group input:focus {
+    border-color: var(--blue); background: white;
+    box-shadow: 0 0 0 3px rgba(26,111,212,0.12);
+  }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾'; position: absolute; right: 14px; top: 50%;
+    transform: translateY(-50%); pointer-events: none; color: var(--gray); font-size: 12px;
+  }
+  .discount-badge {
+    background: linear-gradient(135deg, #FFD600, #FF9A00);
+    color: var(--dark); padding: 10px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 700; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-book {
+    width: 100%; background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: white; padding: 15px; border: none; border-radius: var(--radius-sm);
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 16px;
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 6px 24px rgba(26,111,212,0.35);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-book:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(26,111,212,0.45); }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 80px 5%; }
+  .section-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+  .section-title { font-size: clamp(28px, 4vw, 44px); font-weight: 800; margin-bottom: 14px; }
+  .section-sub { font-size: 17px; color: var(--gray); line-height: 1.6; max-width: 560px; }
+  .section-header { margin-bottom: 52px; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--dark); padding: 20px 5%;
+    display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 20px;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; color: white; }
+  .trust-icon { font-size: 22px; }
+  .trust-text { font-size: 14px; font-weight: 500; }
+  .trust-text strong { display: block; font-family: 'Syne', sans-serif; font-size: 15px; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--light-gray); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .service-card {
+    background: white; border-radius: var(--radius); padding: 28px;
+    border: 1.5px solid var(--border); transition: transform .2s, box-shadow .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--blue-light); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card.best-value { border-color: var(--yellow); }
+  .service-card.best-value::before { background: linear-gradient(90deg, var(--yellow), var(--yellow-dark)); transform: scaleX(1); }
+  .best-tag {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--yellow); color: var(--dark); font-size: 11px;
+    font-weight: 800; padding: 3px 10px; border-radius: 50px; letter-spacing: .04em;
+  }
+  .service-icon { display: block; margin-bottom: 16px; line-height: 1; width: 56px; height: 56px; }
+  .service-name { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+  .service-desc { font-size: 14px; color: var(--gray); line-height: 1.6; margin-bottom: 18px; }
+  .service-price { font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 800; color: var(--blue); }
+  .service-price sup { font-size: 16px; vertical-align: super; }
+  .service-price small { font-size: 14px; color: var(--gray); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .service-price.amc { font-size: 18px; color: var(--dark); }
+  .service-features { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .service-features li { font-size: 13px; color: var(--gray); display: flex; align-items: center; gap: 6px; }
+  .service-features li::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .btn-book-service {
+    margin-top: 20px; width: 100%; background: var(--sky); color: var(--blue);
+    border: 1.5px solid var(--blue-light); border-radius: var(--radius-sm);
+    padding: 10px; font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: background .2s, color .2s;
+  }
+  .btn-book-service:hover { background: var(--blue); color: white; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: white; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px; }
+  .step { text-align: center; }
+  .step-num {
+    width: 60px; height: 60px; background: var(--blue); color: white;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 22px;
+    margin: 0 auto 16px;
+  }
+  .step-icon { font-size: 36px; margin-bottom: 10px; }
+  .step h4 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .step p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  /* ── AREAS ── */
+  #areas { background: var(--dark); }
+  #areas .section-title { color: white; }
+  #areas .section-label { color: var(--yellow); }
+  .areas-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .area-chip {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    color: white; padding: 8px 18px; border-radius: 50px; font-size: 14px; font-weight: 500;
+    display: flex; align-items: center; gap: 6px; transition: background .2s, border-color .2s;
+    cursor: default;
+  }
+  .area-chip:hover { background: rgba(26,111,212,0.3); border-color: var(--blue-light); }
+
+  /* ── OFFER BANNER ── */
+  .offer-banner {
+    background: linear-gradient(135deg, #FFD600, #FF9A00);
+    padding: 40px 5%; display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+  }
+  .offer-left h2 { font-size: 28px; font-weight: 800; color: var(--dark); }
+  .offer-left p { font-size: 16px; color: rgba(0,0,0,0.6); margin-top: 4px; }
+  .offer-code {
+    background: white; border: 3px dashed var(--dark); border-radius: 12px;
+    padding: 12px 28px; font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 24px; color: var(--blue); letter-spacing: .05em;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #reviews { background: var(--light-gray); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .review-card { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .review-stars { color: var(--yellow); font-size: 18px; margin-bottom: 12px; letter-spacing: 2px; }
+  .review-text { font-size: 15px; color: var(--mid); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar {
+    width: 40px; height: 40px; background: var(--blue); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px;
+  }
+  .review-name { font-weight: 700; font-size: 14px; }
+  .review-location { font-size: 12px; color: var(--gray); }
+
+  /* ── BOOK FORM FULL ── */
+  #book { background: white; }
+  .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .book-info h2 { font-size: 38px; font-weight: 800; margin-bottom: 16px; }
+  .book-info p { font-size: 16px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+  .book-features { display: flex; flex-direction: column; gap: 14px; }
+  .book-feat { display: flex; align-items: center; gap: 14px; }
+  .feat-icon { width: 44px; height: 44px; background: var(--sky); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .feat-text h4 { font-size: 15px; font-weight: 700; }
+  .feat-text p { font-size: 13px; color: var(--gray); margin-top: 2px; }
+  .full-form { background: var(--light-gray); border-radius: 24px; padding: 36px; }
+  .full-form h3 { font-size: 22px; font-weight: 800; margin-bottom: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .btn-submit {
+    width: 100%; margin-top: 6px; background: linear-gradient(135deg, var(--whatsapp), #1aab50);
+    color: white; padding: 16px; border: none; border-radius: var(--radius-sm);
+    font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 17px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.35);
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.45); }
+  .wa-note { font-size: 12px; color: var(--gray); text-align: center; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+  /* ── T&C ── */
+  #tnc { background: var(--dark); padding: 60px 5%; }
+  #tnc h2 { font-size: 28px; font-weight: 800; color: white; margin-bottom: 24px; }
+  .tnc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .tnc-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-sm); padding: 20px; }
+  .tnc-card h4 { color: var(--yellow); font-size: 14px; font-weight: 700; margin-bottom: 8px; letter-spacing: .05em; text-transform: uppercase; }
+  .tnc-card p { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer { background: #070F1A; padding: 50px 5% 24px; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand p { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.7; margin-top: 14px; max-width: 260px; }
+  .footer-col h4 { color: white; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col li a { color: rgba(255,255,255,0.5); font-size: 14px; transition: color .2s; }
+  .footer-col li a:hover { color: white; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 12px; }
+  .footer-bottom p { color: rgba(255,255,255,0.35); font-size: 13px; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 16px; transition: background .2s;
+  }
+  .social-btn:hover { background: var(--blue); }
+
+  /* ── FLOATING WA ── */
+  .float-wa {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 60px; height: 60px; background: var(--whatsapp);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    cursor: pointer; transition: transform .2s, box-shadow .2s;
+    animation: floatPop .3s ease-out;
+  }
+  .float-wa:hover { transform: scale(1.12); box-shadow: 0 10px 32px rgba(37,211,102,0.55); }
+  @keyframes floatPop { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+  .float-wa svg { width: 30px; height: 30px; fill: white; }
+
+  /* ── AI CHATBOT ── */
+  .ai-chat {
+    position: fixed; bottom: 100px; right: 28px; z-index: 998;
+    width: 340px; background: white; border-radius: 20px;
+    box-shadow: 0 16px 56px rgba(0,0,0,0.18);
+    display: none; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .ai-chat.open { display: flex; }
+  .ai-chat-header {
+    background: var(--blue); color: white; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ai-chat-header-info { display: flex; align-items: center; gap: 10px; }
+  .ai-avatar { width: 38px; height: 38px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .ai-name { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 15px; }
+  .ai-status { font-size: 12px; opacity: .8; }
+  .ai-close { background: none; border: none; color: white; font-size: 22px; cursor: pointer; opacity: .7; transition: opacity .2s; }
+  .ai-close:hover { opacity: 1; }
+  .ai-messages { flex: 1; max-height: 320px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--light-gray); }
+  .msg { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
+  .msg.bot { background: white; color: var(--dark); border-radius: 4px 14px 14px 14px; box-shadow: var(--shadow); align-self: flex-start; }
+  .msg.user { background: var(--blue); color: white; border-radius: 14px 4px 14px 14px; align-self: flex-end; }
+  .ai-input-area { padding: 12px 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; background: white; }
+  .ai-input {
+    flex: 1; padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .2s;
+  }
+  .ai-input:focus { border-color: var(--blue); }
+  .ai-send {
+    width: 38px; height: 38px; background: var(--blue); border: none; border-radius: 50%;
+    color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; transition: background .2s;
+  }
+  .ai-send:hover { background: var(--blue-dark); }
+  .ai-trigger {
+    position: fixed; bottom: 100px; right: 28px; z-index: 998;
+    background: var(--blue); color: white; padding: 10px 18px;
+    border-radius: 50px; font-weight: 600; font-size: 14px;
+    box-shadow: var(--shadow-lg); cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: transform .2s;
+  }
+  .ai-trigger:hover { transform: scale(1.05); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 5% 50px; gap: 40px; }
+    .hero-form { max-width: 480px; }
+    .book-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero { padding-top: 90px; }
+    .hero-stats { gap: 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .offer-banner { flex-direction: column; text-align: center; }
+    .trust-bar { flex-direction: column; gap: 14px; text-align: center; }
+    .ai-chat { width: calc(100vw - 40px); right: 20px; }
+    .ai-trigger { right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">SH</div>
+    <div class="nav-logo-text">Swastik<span>Homecare</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#how">How It Works</a>
+    <a href="#areas">Areas</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#book">Book Now</a>
+    <a href="#tnc">T&C</a>
+  </div>
+  <a class="nav-cta" href="tel:9355566261">📞 9355566261</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#how" onclick="toggleMenu()">How It Works</a>
+  <a href="#areas" onclick="toggleMenu()">Areas</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#book" onclick="toggleMenu()">Book Now</a>
+  <a href="#tnc" onclick="toggleMenu()">T&C</a>
+  <a href="tel:9355566261" style="color:var(--blue);font-weight:700;">📞 Call: 9355566261</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">Same Day Service Available</div>
+    <h1 class="hero-title">Expert Appliance<br>Repair at Your<br><span>Doorstep.</span></h1>
+    <p class="hero-sub">Washing machines, microwaves, dryers — all brands, all types. Trusted by Delhi & Gurgaon families for 15+ years. 90-day warranty on every repair.</p>
+    <div class="hero-buttons">
+      <a class="btn-call" href="tel:9355566261">📞 Call Now: 9355566261</a>
+      <a class="btn-wa" href="https://wa.me/919355566261?text=Hi%2C%20I%20need%20appliance%20repair%20service" target="_blank">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">10K+</div><div class="stat-label">Repairs Done</div></div>
+      <div class="stat"><div class="stat-num">90</div><div class="stat-label">Day Warranty</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Customer Rating</div></div>
+    </div>
+  </div>
+  <!-- HERO BOOKING FORM -->
+  <div class="hero-form">
+    <div class="form-title">📅 Book a Service</div>
+    <div class="form-sub">Get confirmed in minutes</div>
+    <div class="discount-badge">🏷️ Use code <strong style="margin:0 6px;">SWASTIK10</strong> for 10% off!</div>
+    <div class="form-group">
+      <label>Appliance Type</label>
+      <div class="select-wrap">
+        <select id="h-appliance">
+          <option value="">-- Select Appliance --</option>
+          <option>Washing Machine</option>
+          <option>Microwave Oven</option>
+          <option>Dryer</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Select Service</label>
+      <div class="select-wrap">
+        <select id="h-service">
+          <option value="">-- Choose Service --</option>
+          <option>Repair – ₹399/₹299</option>
+          <option>Installation – ₹399</option>
+          <option>Deep Servicing – ₹299</option>
+          <option>AMC Package</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Machine Type</label>
+      <div class="select-wrap">
+        <select id="h-type">
+          <option value="">-- Select Type --</option>
+          <option>Semi Automatic</option>
+          <option>Fully Automatic</option>
+          <option>Front Load</option>
+          <option>Top Load</option>
+          <option>Solo Microwave</option>
+          <option>Convection Microwave</option>
+          <option>Grill Microwave</option>
+          <option>OTG</option>
+          <option>Vented Dryer</option>
+          <option>Condenser Dryer</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="h-name" placeholder="Enter your name">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="h-phone" placeholder="Enter your number">
+    </div>
+    <div class="form-group">
+      <label>Your Location</label>
+      <input type="text" id="h-location" placeholder="Area, Delhi or Gurgaon">
+    </div>
+    <button class="btn-book" onclick="heroBookWA()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book via WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-icon">🛡️</div><div class="trust-text"><strong>90-Day Warranty</strong>On every repair</div></div>
+  <div class="trust-item"><div class="trust-icon">⚡</div><div class="trust-text"><strong>Same Day Service</strong>Book before 2 PM</div></div>
+  <div class="trust-item"><div class="trust-icon">✅</div><div class="trust-text"><strong>Certified Technicians</strong>Background verified</div></div>
+  <div class="trust-item"><div class="trust-icon">💰</div><div class="trust-text"><strong>Transparent Pricing</strong>No hidden charges</div></div>
+  <div class="trust-item"><div class="trust-icon">🏅</div><div class="trust-text"><strong>All Brands Covered</strong>LG, Samsung, Whirlpool +</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label">What We Fix</div>
+    <h2 class="section-title">Our Services & Pricing</h2>
+    <p class="section-sub">Professional repair and maintenance for all appliances at guaranteed best prices in Delhi & Gurgaon.</p>
+  </div>
+  <div class="services-grid">
+
+    <!-- Washing Machine Repair -->
+    <div class="service-card">
+      <span class="service-icon">
+        <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="4" width="52" height="56" rx="6" fill="#E8F4FF" stroke="#1A6FD4" stroke-width="2.5"/>
+          <rect x="6" y="4" width="52" height="14" rx="6" fill="#1A6FD4"/>
+          <circle cx="16" cy="11" r="3" fill="white" opacity=".7"/>
+          <circle cx="26" cy="11" r="3" fill="white" opacity=".7"/>
+          <rect x="38" y="8" width="14" height="6" rx="3" fill="white" opacity=".5"/>
+          <circle cx="32" cy="38" r="14" fill="none" stroke="#1A6FD4" stroke-width="2.5"/>
+          <circle cx="32" cy="38" r="9" fill="none" stroke="#3B8EE8" stroke-width="2"/>
+          <circle cx="32" cy="38" r="4" fill="#1A6FD4"/>
+          <circle cx="26" cy="30" r="2" fill="#3B8EE8" opacity=".6"/>
+        </svg>
+      </span>
+      <div class="service-name">Washing Machine Repair</div>
+      <div class="service-desc">Expert repair for all faults — motor, drum, drainage, PCB board, heating element and more. All brands.</div>
+      <div class="service-price"><sup>₹</sup>399 <small>onwards</small></div>
+      <ul class="service-features">
+        <li>Semi & Fully Automatic</li>
+        <li>Front Load & Top Load</li>
+        <li>All major brands</li>
+        <li>90-day repair warranty</li>
+      </ul>
+      <button class="btn-book-service" onclick="bookService('Washing Machine Repair')">Book Now</button>
+    </div>
+
+    <!-- Microwave Repair -->
+    <div class="service-card">
+      <span class="service-icon">
+        <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="14" width="56" height="36" rx="6" fill="#E8F4FF" stroke="#1A6FD4" stroke-width="2.5"/>
+          <rect x="10" y="20" width="32" height="24" rx="3" fill="white" stroke="#3B8EE8" stroke-width="1.5"/>
+          <rect x="46" y="20" width="8" height="24" rx="2" fill="#1A6FD4" opacity=".15"/>
+          <circle cx="50" cy="26" r="2.5" fill="#1A6FD4"/>
+          <circle cx="50" cy="32" r="2.5" fill="#1A6FD4"/>
+          <circle cx="50" cy="38" r="2.5" fill="#1A6FD4"/>
+          <!-- microwave waves inside -->
+          <path d="M18 32 Q22 28 26 32 Q30 36 34 32" stroke="#1A6FD4" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M18 36 Q22 32 26 36 Q30 40 34 36" stroke="#3B8EE8" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6"/>
+          <rect x="10" y="43" width="32" height="1.5" rx="1" fill="#E2E8F0"/>
+        </svg>
+      </span>
+      <div class="service-name">Microwave Repair</div>
+      <div class="service-desc">Heating issues, turntable faults, door problems, control panel — all microwave types repaired.</div>
+      <div class="service-price"><sup>₹</sup>299 <small>onwards</small></div>
+      <ul class="service-features">
+        <li>Solo, Convection & Grill</li>
+        <li>OTG repair included</li>
+        <li>All brands supported</li>
+        <li>90-day warranty</li>
+      </ul>
+      <button class="btn-book-service" onclick="bookService('Microwave Repair')">Book Now</button>
+    </div>
+
+    <!-- Dryer Repair -->
+    <div class="service-card">
+      <span class="service-icon">
+        <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="4" width="52" height="56" rx="6" fill="#E8F4FF" stroke="#1A6FD4" stroke-width="2.5"/>
+          <rect x="6" y="4" width="52" height="12" rx="6" fill="#1A6FD4"/>
+          <circle cx="16" cy="10" r="2.5" fill="white" opacity=".7"/>
+          <circle cx="24" cy="10" r="2.5" fill="white" opacity=".7"/>
+          <circle cx="32" cy="37" r="14" fill="none" stroke="#1A6FD4" stroke-width="2.5"/>
+          <circle cx="32" cy="37" r="9" fill="none" stroke="#3B8EE8" stroke-width="1.5"/>
+          <!-- heat/air lines -->
+          <path d="M27 31 Q32 27 37 31" stroke="#FF9A00" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M25 36 Q32 30 39 36" stroke="#FF9A00" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6"/>
+          <circle cx="32" cy="37" r="3" fill="#1A6FD4"/>
+        </svg>
+      </span>
+      <div class="service-name">Dryer Repair</div>
+      <div class="service-desc">Not heating, not spinning, making noise? Our dryer experts fix it fast at your doorstep.</div>
+      <div class="service-price"><sup>₹</sup>299 <small>onwards</small></div>
+      <ul class="service-features">
+        <li>Vented & Condenser types</li>
+        <li>Heating element repair</li>
+        <li>Motor & belt repair</li>
+        <li>Same day available</li>
+      </ul>
+      <button class="btn-book-service" onclick="bookService('Dryer Repair')">Book Now</button>
+    </div>
+
+    <!-- Installation -->
+    <div class="service-card">
+      <span class="service-icon">
+        <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="26" fill="#E8F4FF" stroke="#1A6FD4" stroke-width="2.5"/>
+          <!-- wrench -->
+          <path d="M20 44 L38 26" stroke="#1A6FD4" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="42" cy="22" r="7" fill="none" stroke="#1A6FD4" stroke-width="3"/>
+          <circle cx="42" cy="22" r="3" fill="#1A6FD4"/>
+          <!-- plus/install arrow -->
+          <path d="M28 18 L28 28 M23 23 L33 23" stroke="#3B8EE8" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="service-name">Installation</div>
+      <div class="service-desc">New appliance? We install it correctly — inlet pipe, drainage, levelling and demo included.</div>
+      <div class="service-price"><sup>₹</sup>399</div>
+      <ul class="service-features">
+        <li>Washing Machine installation</li>
+        <li>Microwave & OTG setup</li>
+        <li>Dryer installation</li>
+        <li>Demo & testing included</li>
+      </ul>
+      <button class="btn-book-service" onclick="bookService('Installation')">Book Now</button>
+    </div>
+
+    <!-- Deep Servicing -->
+    <div class="service-card">
+      <span class="service-icon">
+        <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="26" fill="#E8F4FF" stroke="#1A6FD4" stroke-width="2.5"/>
+          <!-- spray bottle outline -->
+          <rect x="28" y="20" width="14" height="20" rx="3" fill="#1A6FD4" opacity=".2" stroke="#1A6FD4" stroke-width="2"/>
+          <rect x="22" y="24" width="8" height="5" rx="2" fill="#1A6FD4"/>
+          <line x1="22" y1="26.5" x2="16" y2="26.5" stroke="#1A6FD4" stroke-width="2" stroke-linecap="round"/>
+          <!-- sparkle dots -->
+          <circle cx="20" cy="36" r="2" fill="#3B8EE8" opacity=".7"/>
+          <circle cx="16" cy="42" r="2" fill="#3B8EE8" opacity=".5"/>
+          <circle cx="24" cy="44" r="2" fill="#3B8EE8" opacity=".6"/>
+          <path d="M35 28 L35 36" stroke="#1A6FD4" stroke-width="2" stroke-linecap="round"/>
+          <path d="M31 32 L39 32" stroke="#1A6FD4" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="service-name">Deep Servicing</div>
+      <div class="service-desc">Complete internal cleaning, drum de-scaling, filter cleaning and performance tune-up.</div>
+      <div class="service-price"><sup>₹</sup>299</div>
+      <ul class="service-features">
+        <li>Internal deep cleaning</li>
+        <li>Scale & lint removal</li>
+        <li>Performance check</li>
+        <li>Extends appliance life</li>
+      </ul>
+      <button class="btn-book-service" onclick="bookService('Deep Servicing')">Book Now</button>
+    </div>
+
+    <!-- AMC Package -->
+    <div class="service-card best-value">
+      <div class="best-tag">BEST VALUE</div>
+      <span class="service-icon">
+        <svg viewBox="0 0 64 64" width="56" height="56" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6 L42 16 L56 18 L46 28 L48 42 L32 35 L16 42 L18 28 L8 18 L22 16 Z" fill="#FFD600" stroke="#F5C800" stroke-width="1.5"/>
+          <path d="M32 14 L38 24 L50 25.5 L41 34 L43 46 L32 40.5 L21 46 L23 34 L14 25.5 L26 24 Z" fill="#FFED80" opacity=".5"/>
+          <circle cx="32" cy="30" r="6" fill="white" opacity=".9"/>
+          <path d="M29 30 L31 32 L35 28" stroke="#1A6FD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </span>
+      <div class="service-name">AMC Package</div>
+      <div class="service-desc">Annual Maintenance Contract — unlimited visits, priority service, and discounted parts all year long.</div>
+      <div class="service-price amc">Call for Custom Quote</div>
+      <ul class="service-features">
+        <li>Unlimited service visits</li>
+        <li>Priority same-day booking</li>
+        <li>Discounted spare parts</li>
+        <li>Dedicated technician</li>
+        <li>Covers 1–5 appliances</li>
+      </ul>
+      <button class="btn-book-service" onclick="bookService('AMC Package')">Get Quote</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- OFFER BANNER -->
+<div class="offer-banner">
+  <div class="offer-left">
+    <h2>🎉 Exclusive 10% Discount</h2>
+    <p>Use code at checkout — valid on all services, all appliances!</p>
+  </div>
+  <div class="offer-code">SWASTIK10</div>
+  <a href="#book" class="btn-call" style="padding:14px 28px;">Book & Save Now →</a>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">From booking to repair — fast, transparent, and hassle-free.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">📲</div>
+      <div class="step-num">1</div>
+      <h4>Book Online or Call</h4>
+      <p>Fill the form or call/WhatsApp us. Takes less than 2 minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">✅</div>
+      <div class="step-num">2</div>
+      <h4>Confirm Slot</h4>
+      <p>We confirm your time slot and assign the nearest available technician.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🏠</div>
+      <div class="step-num">3</div>
+      <h4>Tech Arrives</h4>
+      <p>Certified technician arrives at your home with tools and genuine parts.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🔧</div>
+      <div class="step-num">4</div>
+      <h4>Repair Done</h4>
+      <p>Issue diagnosed and fixed on the spot. You pay only after satisfaction.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🛡️</div>
+      <div class="step-num">5</div>
+      <h4>90-Day Warranty</h4>
+      <p>All repairs covered for 90 days. If it breaks again, we fix for free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas">
+  <div class="section-header">
+    <div class="section-label">Service Coverage</div>
+    <h2 class="section-title">Areas We Serve</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.6);">Covering all of Delhi and all sectors across Gurgaon & Manesar.</p>
+  </div>
+  <div class="areas-grid">
+    <div class="area-chip">📍 South Delhi</div>
+    <div class="area-chip">📍 North Delhi</div>
+    <div class="area-chip">📍 East Delhi</div>
+    <div class="area-chip">📍 West Delhi</div>
+    <div class="area-chip">📍 Dwarka</div>
+    <div class="area-chip">📍 Rohini</div>
+    <div class="area-chip">📍 Vasant Kunj</div>
+    <div class="area-chip">📍 Saket</div>
+    <div class="area-chip">📍 Lajpat Nagar</div>
+    <div class="area-chip">📍 Rajouri Garden</div>
+    <div class="area-chip">📍 Pitampura</div>
+    <div class="area-chip">📍 Janakpuri</div>
+    <div class="area-chip">📍 Manesar</div>
+    <div class="area-chip">📍 Gurgaon City</div>
+    <div class="area-chip">📍 Sector 1</div>
+    <div class="area-chip">📍 Sector 4</div>
+    <div class="area-chip">📍 Sector 5</div>
+    <div class="area-chip">📍 Sector 7</div>
+    <div class="area-chip">📍 Sector 9</div>
+    <div class="area-chip">📍 Sector 10</div>
+    <div class="area-chip">📍 Sector 10A</div>
+    <div class="area-chip">📍 Sector 12</div>
+    <div class="area-chip">📍 Sector 14</div>
+    <div class="area-chip">📍 Sector 15</div>
+    <div class="area-chip">📍 Sector 17</div>
+    <div class="area-chip">📍 Sector 18</div>
+    <div class="area-chip">📍 Sector 21</div>
+    <div class="area-chip">📍 Sector 22</div>
+    <div class="area-chip">📍 Sector 23</div>
+    <div class="area-chip">📍 Sector 29</div>
+    <div class="area-chip">📍 Sector 31</div>
+    <div class="area-chip">📍 Sector 32</div>
+    <div class="area-chip">📍 Sector 37</div>
+    <div class="area-chip">📍 Sector 38</div>
+    <div class="area-chip">📍 Sector 39</div>
+    <div class="area-chip">📍 Sector 40</div>
+    <div class="area-chip">📍 Sector 41</div>
+    <div class="area-chip">📍 Sector 42</div>
+    <div class="area-chip">📍 Sector 43</div>
+    <div class="area-chip">📍 Sector 44</div>
+    <div class="area-chip">📍 Sector 45</div>
+    <div class="area-chip">📍 Sector 46</div>
+    <div class="area-chip">📍 Sector 47</div>
+    <div class="area-chip">📍 Sector 48</div>
+    <div class="area-chip">📍 Sector 49</div>
+    <div class="area-chip">📍 Sector 50</div>
+    <div class="area-chip">📍 Sector 51</div>
+    <div class="area-chip">📍 Sector 52</div>
+    <div class="area-chip">📍 Sector 53</div>
+    <div class="area-chip">📍 Sector 54</div>
+    <div class="area-chip">📍 Sector 55</div>
+    <div class="area-chip">📍 Sector 56</div>
+    <div class="area-chip">📍 Sector 57</div>
+    <div class="area-chip">📍 Sector 58</div>
+    <div class="area-chip">📍 Sector 65</div>
+    <div class="area-chip">📍 Sector 67</div>
+    <div class="area-chip">📍 Sector 69</div>
+    <div class="area-chip">📍 Sector 70</div>
+    <div class="area-chip">📍 Sector 71</div>
+    <div class="area-chip">📍 Sector 72</div>
+    <div class="area-chip">📍 DLF Phase 1</div>
+    <div class="area-chip">📍 DLF Phase 2</div>
+    <div class="area-chip">📍 DLF Phase 3</div>
+    <div class="area-chip">📍 DLF Phase 4</div>
+    <div class="area-chip">📍 DLF Phase 5</div>
+    <div class="area-chip">📍 Palam Vihar</div>
+    <div class="area-chip">📍 Sohna Road</div>
+    <div class="area-chip">📍 MG Road</div>
+    <div class="area-chip">📍 Wazirabad</div>
+    <div class="area-chip">📍 South City</div>
+    <div class="area-chip">📍 Nirvana Country</div>
+    <div class="area-chip">📍 Vatika City</div>
+    <div class="area-chip">📍 Malibu Towne</div>
+    <div class="area-chip">📍 Rajiv Nagar</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">Trusted by Thousands</h2>
+    <p class="section-sub">Real reviews from real Delhi & Gurgaon families.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"My Samsung washing machine stopped draining. The technician came within 3 hours, fixed it quickly, and was very professional. Highly recommend Swastik Homecare!"</div>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div><div class="review-name">Rahul Sharma</div><div class="review-location">📍 Gurgaon, Sector 45</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Got microwave repaired in under an hour! Pricing was exactly what they quoted — no hidden charges at all. Will book again for my dryer."</div>
+      <div class="review-author">
+        <div class="review-avatar">P</div>
+        <div><div class="review-name">Priya Verma</div><div class="review-location">📍 Dwarka, Delhi</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Took the AMC package for 3 appliances. Best decision! They service my machines every quarter and response time is amazing. True professionals."</div>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div><div class="review-name">Amit Gupta</div><div class="review-location">📍 Manesar, Haryana</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Used the SWASTIK10 discount code and got 10% off! Technician was certified and explained everything clearly before doing the repair. Very trustworthy."</div>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div><div class="review-name">Sunita Malhotra</div><div class="review-location">📍 Rohini, Delhi</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Deep servicing done for our old LG machine — it's running like new! Price was just ₹299 and they cleaned it thoroughly. Will book every 6 months now."</div>
+      <div class="review-author">
+        <div class="review-avatar">K</div>
+        <div><div class="review-name">Kavita Singh</div><div class="review-location">📍 Faridabad</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Booked via WhatsApp at 8 AM, technician arrived by 11 AM. Semi-automatic machine had a motor issue — fixed same day. Excellent, reliable service!"</div>
+      <div class="review-author">
+        <div class="review-avatar">V</div>
+        <div><div class="review-name">Vikram Tiwari</div><div class="review-location">📍 Palam Vihar, GGN</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK NOW FULL -->
+<section id="book">
+  <div class="book-grid">
+    <div class="book-info">
+      <div class="section-label">Book a Service</div>
+      <h2>Schedule Your Repair <span style="color:var(--blue)">Today</span></h2>
+      <p>Fill in the details below and you'll be redirected to WhatsApp with all info pre-filled. Our team will confirm your booking instantly.</p>
+      <div class="book-features">
+        <div class="book-feat">
+          <div class="feat-icon">⚡</div>
+          <div class="feat-text"><h4>Same Day Service</h4><p>Book before 2 PM for same-day repair</p></div>
+        </div>
+        <div class="book-feat">
+          <div class="feat-icon">🛡️</div>
+          <div class="feat-text"><h4>90-Day Warranty</h4><p>All repairs guaranteed for 90 days</p></div>
+        </div>
+        <div class="book-feat">
+          <div class="feat-icon">💰</div>
+          <div class="feat-text"><h4>No Hidden Charges</h4><p>Price quoted = price you pay</p></div>
+        </div>
+        <div class="book-feat">
+          <div class="feat-icon">✅</div>
+          <div class="feat-text"><h4>Verified Technicians</h4><p>Background checked, certified professionals</p></div>
+        </div>
+        <div class="book-feat">
+          <div class="feat-icon">🏷️</div>
+          <div class="feat-text"><h4>10% Off with SWASTIK10</h4><p>Apply coupon code at confirmation</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="full-form">
+      <h3>📅 Book Your Service</h3>
+      <div class="form-group">
+        <label>Your Full Name *</label>
+        <input type="text" id="f-name" placeholder="Enter your full name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="f-phone" placeholder="+91 XXXXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label>Alternate Number</label>
+          <input type="tel" id="f-phone2" placeholder="Optional">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Full Address *</label>
+        <input type="text" id="f-address" placeholder="House/Flat no., Street, Colony">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Landmark</label>
+          <input type="text" id="f-landmark" placeholder="Near market, metro etc.">
+        </div>
+        <div class="form-group">
+          <label>Area / Sector *</label>
+          <input type="text" id="f-area" placeholder="Sector 45, Gurgaon">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Appliance Type *</label>
+        <div class="select-wrap">
+          <select id="f-appliance">
+            <option value="">-- Select Appliance --</option>
+            <option>Washing Machine</option>
+            <option>Microwave Oven</option>
+            <option>Dryer</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Machine Type *</label>
+          <div class="select-wrap">
+            <select id="f-mtype">
+              <option value="">-- Select Type --</option>
+              <option>Semi Automatic</option>
+              <option>Fully Automatic</option>
+              <option>Front Load</option>
+              <option>Top Load</option>
+              <option>Solo Microwave</option>
+              <option>Convection Microwave</option>
+              <option>Grill Microwave</option>
+              <option>OTG</option>
+              <option>Vented Dryer</option>
+              <option>Condenser Dryer</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Brand</label>
+          <input type="text" id="f-brand" placeholder="LG, Samsung, etc.">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Required *</label>
+        <div class="select-wrap">
+          <select id="f-service">
+            <option value="">-- Choose Service --</option>
+            <option>Washing Machine Repair – ₹399</option>
+            <option>Microwave Repair – ₹299</option>
+            <option>Dryer Repair – ₹299</option>
+            <option>Installation – ₹399</option>
+            <option>Deep Servicing – ₹299</option>
+            <option>AMC Package – Custom Quote</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Problem Description</label>
+        <input type="text" id="f-problem" placeholder="Describe the issue (not heating, not spinning, etc.)">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <div class="select-wrap">
+            <select id="f-time">
+              <option value="">-- Choose Time --</option>
+              <option>9 AM – 11 AM</option>
+              <option>11 AM – 1 PM</option>
+              <option>1 PM – 3 PM</option>
+              <option>3 PM – 5 PM</option>
+              <option>5 PM – 7 PM</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Discount Code</label>
+        <input type="text" id="f-code" placeholder="SWASTIK10 for 10% off" value="SWASTIK10">
+      </div>
+      <button class="btn-submit" onclick="submitFullForm()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Send Booking on WhatsApp
+      </button>
+      <div class="wa-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Clicking will open WhatsApp with your booking details pre-filled
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- T&C -->
+<div id="tnc">
+  <h2>📋 Terms & Conditions</h2>
+  <div class="tnc-grid">
+    <div class="tnc-card">
+      <h4>Service Warranty</h4>
+      <p>All repairs carry a 90-day service warranty from the date of repair. If the same fault recurs within 90 days, we will repair it at no additional labor charge. Warranty does not cover new/unrelated faults or physical damage.</p>
+    </div>
+    <div class="tnc-card">
+      <h4>Pricing & Payments</h4>
+      <p>Prices are subject to diagnosis. The ₹399/₹299 rates are base charges; complex repairs may be quoted separately with your approval required before work begins. Payment is collected only after service completion and your satisfaction.</p>
+    </div>
+    <div class="tnc-card">
+      <h4>Cancellation Policy</h4>
+      <p>Bookings can be cancelled up to 1 hour before the scheduled appointment without any charge. Late cancellations (after technician has been dispatched) may incur a ₹100 visit charge.</p>
+    </div>
+    <div class="tnc-card">
+      <h4>Spare Parts</h4>
+      <p>Genuine or OEM-equivalent spare parts are used for all repairs. Parts carry a separate 3-month warranty. Customers may request original manufacturer parts at additional cost with prior intimation.</p>
+    </div>
+    <div class="tnc-card">
+      <h4>Discount Code</h4>
+      <p>Code SWASTIK10 provides 10% discount on the service labor charge. Valid for first-time and repeat customers. Cannot be combined with other offers. Swastik Homecare reserves the right to modify or withdraw the offer at any time.</p>
+    </div>
+    <div class="tnc-card">
+      <h4>Customer Responsibilities</h4>
+      <p>Customers must ensure an adult (18+) is present during the service visit. Safe and accessible working environment must be provided. We reserve the right to decline or reschedule service if safety conditions are not met.</p>
+    </div>
+    <div class="tnc-card">
+      <h4>Liability</h4>
+      <p>Swastik Homecare's liability is limited to the cost of the service rendered. We are not responsible for pre-existing damage, manufacturer defects, or damage caused by misuse. Customer data/settings on smart appliances are not our responsibility.</p>
+    </div>
+    <div class="tnc-card">
+      <h4>Privacy Policy</h4>
+      <p>Your personal details (name, phone, address) are collected only for service delivery purposes. We do not sell or share your data with third parties. Contact data may be used for service reminders and offers, which you can opt out of any time.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0">
+        <div class="nav-logo-icon">SH</div>
+        <div class="nav-logo-text" style="color:white;font-family:'Outfit',sans-serif">Swastik<span>Homecare</span></div>
+      </div>
+      <p>Delhi & Gurgaon's most trusted appliance repair service. Certified technicians, transparent pricing, and 90-day warranty on every repair.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Washing Machine Repair</a></li>
+        <li><a href="#services">Microwave Repair</a></li>
+        <li><a href="#services">Dryer Repair</a></li>
+        <li><a href="#services">Installation</a></li>
+        <li><a href="#services">Deep Servicing</a></li>
+        <li><a href="#services">AMC Package</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Areas</h4>
+      <ul>
+        <li><a href="#areas">Delhi (All Areas)</a></li>
+        <li><a href="#areas">Gurgaon City</a></li>
+        <li><a href="#areas">Manesar</a></li>
+        <li><a href="#areas">DLF Phases 1–5</a></li>
+        <li><a href="#areas">Palam Vihar</a></li>
+        <li><a href="#areas">Sohna Road</a></li>
+        <li><a href="#areas">All Sectors</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:9355566261">📞 9355566261</a></li>
+        <li><a href="https://wa.me/919355566261" target="_blank">💬 WhatsApp Us</a></li>
+        <li><a href="#book">📅 Book Service</a></li>
+        <li><a href="#tnc">📋 Terms & Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 SwastikHomecare. All rights reserved. | GST Registered | Insured Technicians</p>
+    <div class="footer-social">
+      <a class="social-btn" href="https://wa.me/919355566261" target="_blank" title="WhatsApp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+      <a class="social-btn" href="tel:9355566261" title="Call">📞</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-wa" href="https://wa.me/919355566261?text=Hi%2C%20I%20need%20appliance%20repair%20service" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- AI CHATBOT -->
+<div class="ai-chat" id="aiChat">
+  <div class="ai-chat-header">
+    <div class="ai-chat-header-info">
+      <div class="ai-avatar">🤖</div>
+      <div>
+        <div class="ai-name">SwastikBot</div>
+        <div class="ai-status">🟢 Online – replies instantly</div>
+      </div>
+    </div>
+    <button class="ai-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="ai-messages" id="chatMessages">
+    <div class="msg bot">👋 Hi! I'm SwastikBot. I'll help you book an appliance repair in seconds. What's your name?</div>
+  </div>
+  <div class="ai-input-area">
+    <input class="ai-input" id="chatInput" placeholder="Type your reply..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="ai-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<div class="ai-trigger" id="aiTrigger" onclick="openChat()">
+  🤖 Book via AI Chat
+</div>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Hero form → WhatsApp
+  function heroBookWA() {
+    const name = document.getElementById('h-name').value.trim();
+    const phone = document.getElementById('h-phone').value.trim();
+    const location = document.getElementById('h-location').value.trim();
+    const appliance = document.getElementById('h-appliance').value;
+    const service = document.getElementById('h-service').value;
+    const mtype = document.getElementById('h-type').value;
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    const msg = `🔧 *New Service Booking – SwastikHomecare*\n\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}\n📍 *Location:* ${location || 'Not specified'}\n🏠 *Appliance:* ${appliance || 'Not selected'}\n🔧 *Service:* ${service || 'Not selected'}\n⚙️ *Type:* ${mtype || 'Not selected'}\n🏷️ *Discount Code:* SWASTIK10\n\nPlease confirm my booking. Thank you!`;
+    window.open(`https://wa.me/919355566261?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // Full form → WhatsApp
+  function submitFullForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const address = document.getElementById('f-address').value.trim();
+    const area = document.getElementById('f-area').value.trim();
+    if (!name || !phone || !address) { alert('Please fill in your name, phone, and address.'); return; }
+    const phone2 = document.getElementById('f-phone2').value.trim();
+    const landmark = document.getElementById('f-landmark').value.trim();
+    const appliance = document.getElementById('f-appliance').value;
+    const mtype = document.getElementById('f-mtype').value;
+    const brand = document.getElementById('f-brand').value.trim();
+    const service = document.getElementById('f-service').value;
+    const problem = document.getElementById('f-problem').value.trim();
+    const date = document.getElementById('f-date').value;
+    const time = document.getElementById('f-time').value;
+    const code = document.getElementById('f-code').value.trim();
+    const msg = `🔧 *SERVICE BOOKING – SwastikHomecare*\n\n👤 *Name:* ${name}\n📞 *Phone:* ${phone}${phone2?'\n📞 *Alternate:* '+phone2:''}\n\n🏠 *Address:* ${address}\n🗺️ *Landmark:* ${landmark||'N/A'}\n📍 *Area:* ${area}\n\n🏠 *Appliance:* ${appliance||'Not selected'}\n⚙️ *Type:* ${mtype||'Not selected'}\n🏷️ *Brand:* ${brand||'Not specified'}\n🔧 *Service:* ${service||'Not selected'}\n📝 *Problem:* ${problem||'Not described'}\n\n📅 *Preferred Date:* ${date||'Flexible'}\n⏰ *Preferred Time:* ${time||'Flexible'}\n\n🏷️ *Discount Code:* ${code||'None'}\n\n✅ Please confirm this booking. Thank you!`;
+    window.open(`https://wa.me/919355566261?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // Service card book
+  function bookService(svc) {
+    const msg = `Hi! I'd like to book: *${svc}*. Please help me schedule a visit.`;
+    window.open(`https://wa.me/919355566261?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // AI Chat bot
+  const chatFlow = [
+    { q: null, bot: "👋 Hi! I'm SwastikBot. I'll help you book an appliance repair in seconds. What's your name?" },
+    { q: 'name', bot: (v) => `Great, ${v}! 😊 Which appliance needs repair?\n\n1️⃣ Washing Machine\n2️⃣ Microwave\n3️⃣ Dryer` },
+    { q: 'appliance', bot: (v) => `Got it! What type of ${v}? (e.g. Semi Auto, Fully Auto, Front Load, Solo, Convection etc.)` },
+    { q: 'type', bot: "What brand is it? (LG, Samsung, Whirlpool, IFB etc. — type 'Other' if unsure)" },
+    { q: 'brand', bot: "What's the issue? Describe the problem briefly (not heating, not spinning, making noise, etc.)" },
+    { q: 'problem', bot: "What service do you need?\n\n1️⃣ Repair\n2️⃣ Installation (₹399)\n3️⃣ Deep Servicing (₹299)\n4️⃣ AMC Package" },
+    { q: 'service', bot: "What's your full address? (House no., colony, area, city)" },
+    { q: 'address', bot: "Your phone number please?" },
+    { q: 'phone', bot: "When would you like the visit?\n\n1️⃣ Today\n2️⃣ Tomorrow\n3️⃣ Day after tomorrow\n4️⃣ Flexible / Call me" },
+    { q: 'date', bot: "Preferred time slot?\n\n1️⃣ 9–11 AM\n2️⃣ 11 AM–1 PM\n3️⃣ 1–3 PM\n4️⃣ 3–5 PM\n5️⃣ 5–7 PM" },
+    { q: 'time', bot: null }
+  ];
+  let chatStep = 0;
+  const chatData = {};
+  function openChat() {
+    document.getElementById('aiChat').classList.add('open');
+    document.getElementById('aiTrigger').style.display = 'none';
+  }
+  function closeChat() {
+    document.getElementById('aiChat').classList.remove('open');
+    document.getElementById('aiTrigger').style.display = 'flex';
+  }
+  function addMsg(text, type) {
+    const el = document.createElement('div');
+    el.className = `msg ${type}`;
+    el.innerText = text;
+    const msgs = document.getElementById('chatMessages');
+    msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  function sendMsg() {
+    const input = document.getElementById('chatInput');
+    const val = input.value.trim();
+    if (!val) return;
+    addMsg(val, 'user');
+    input.value = '';
+    const keys = ['name','appliance','type','brand','problem','service','address','phone','date','time'];
+    if (chatStep < keys.length) {
+      chatData[keys[chatStep]] = val;
+      chatStep++;
+    }
+    setTimeout(() => {
+      if (chatStep < chatFlow.length - 1) {
+        const next = chatFlow[chatStep + 1];
+        const msg = typeof next.bot === 'function' ? next.bot(chatData[keys[chatStep-1]]) : next.bot;
+        if (msg) addMsg(msg, 'bot');
+      } else {
+        // final step — send to WhatsApp
+        addMsg("✅ Perfect! I've got all the details. Sending your booking to WhatsApp now...", 'bot');
+        setTimeout(() => {
+          const msg = `🔧 *AI BOOKING – SwastikHomecare*\n\n👤 Name: ${chatData.name}\n📞 Phone: ${chatData.phone}\n🏠 Appliance: ${chatData.appliance}\n⚙️ Type: ${chatData.type}\n🏷️ Brand: ${chatData.brand}\n📝 Problem: ${chatData.problem}\n🔧 Service: ${chatData.service}\n📍 Address: ${chatData.address}\n📅 Date: ${chatData.date}\n⏰ Time: ${chatData.time}\n\n🏷️ Discount Code: SWASTIK10\n\n✅ Booked via AI. Please confirm!`;
+          window.open(`https://wa.me/919355566261?text=${encodeURIComponent(msg)}`, '_blank');
+        }, 1200);
+      }
+    }, 500);
+  }
+</script>
+</body>
+</html>
